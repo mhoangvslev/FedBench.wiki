@@ -39,16 +39,16 @@ In the following we provide information about the datasets used in FedBench. Thi
 |-----------------------------|--------------|---------------------------------------------------------------------------------------------------------------------------------------|
 | DBPedia Ontology            | 5.5k         | [http://downloads.dbpedia.org/3.5.1/dbpedia_3.5.1.owl.bz2 dbpedia_3.5.1.owl]                                                          |
 | Ontology Infobox Types      | 5.5M         | [http://downloads.dbpedia.org/3.5.1/en/instance_types_en.nt.bz2 instance_types_en.nt]                                                 |
-| Ontology Infobox Properties | 11.1M        | [http://iwb.fluidops.com:7777/datasets/dbpedia351-mappingbased_properties_en_chunked_cleaned.zip mapping_based_properties.nt cleaned] |
-| Titles                      | 7.3M         | [http://downloads.dbpedia.org/3.5.1/en/labels_en.nt.bz2 labels_en.nt]                                                                 |
-| Articles Categories         | 10.9M        | [http://downloads.dbpedia.org/3.5.1/en/article_categories_en.nt.bz2 article_categories_en.nt]                                         |
-| Categories (Labels)         | 565.1K       | [http://downloads.dbpedia.org/3.5.1/en/category_labels_en.nt.bz2 category_labels_en.nt]                                               |
-| Geographic Coordinates      | 1.5M         | [http://downloads.dbpedia.org/3.5.1/en/geo_coordinates_en.nt.bz2 geo_coordinates_en.nt]                                               |
-| Images                      | 4.2M         | [http://downloads.dbpedia.org/3.5.1/en/images_en.nt.bz2 images_en.nt]                                                                 |
-| Categories (SKOS)           | 2.2M         | [http://downloads.dbpedia.org/3.5.1/en/skos_categories_en.nt.bz2 skos_categories_en.nt]                                               |
-| Persondata                  | 357k         | [http://downloads.dbpedia.org/3.5.1/en/persondata_en.nt.bz2 persondata_en.nt]                                                         |
-| Links to New York Times     | 8.5k         | [http://downloads.dbpedia.org/3.5.1/links/nyt_links.nt.bz2 nyt_links.nt]                                                              |
-| Links to LinkedGeoData      | 53k          | [http://downloads.dbpedia.org/3.5.1/links/DBpedia-LGD.nt.bz2 DBpedia-LGD_en.nt]                                                       |
+| Ontology Infobox Properties | 11.1M        | [cleaned](http://iwb.fluidops.com:7777/datasets/dbpedia351-mappingbased_properties_en_chunked_cleaned.zip mapping_based_properties.nt) |
+| Titles                      | 7.3M         | [labels_en.nt](http://downloads.dbpedia.org/3.5.1/en/labels_en.nt.bz2)                                                                 |
+| Articles Categories         | 10.9M        | [article_categories_en.nt](http://downloads.dbpedia.org/3.5.1/en/article_categories_en.nt.bz2)                                         |
+| Categories (Labels)         | 565.1K       | [category_labels_en.nt](http://downloads.dbpedia.org/3.5.1/en/category_labels_en.nt.bz2)                                               |
+| Geographic Coordinates      | 1.5M         | [geo_coordinates_en.nt](http://downloads.dbpedia.org/3.5.1/en/geo_coordinates_en.nt.bz2)                                               |
+| Images                      | 4.2M         | [images_en.nt](http://downloads.dbpedia.org/3.5.1/en/images_en.nt.bz2)                                                                 |
+| Categories (SKOS)           | 2.2M         | [skos_categories_en.nt](http://downloads.dbpedia.org/3.5.1/en/skos_categories_en.nt.bz2)                                              |
+| Persondata                  | 357k         | [persondata_en.nt](http://downloads.dbpedia.org/3.5.1/en/persondata_en.nt.bz2)                                                         |
+| Links to New York Times     | 8.5k         | [nyt_links.nt](http://downloads.dbpedia.org/3.5.1/links/nyt_links.nt.bz2)                                                              |
+| Links to LinkedGeoData      | 53k          | [DBpedia-LGD_en.nt](http://downloads.dbpedia.org/3.5.1/links/DBpedia-LGD.nt.bz2)                                                       |
 
 # Basic Dataset Statistics
 The table below surveys basic statistics of the FedBench datasets, which we extracted by running extraction scripts and SPARQL queries over local dataset dumps, including the number of triples, distinct subjects, predicates, objects, types, and links to other data sources. 
