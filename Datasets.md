@@ -31,7 +31,7 @@ In the following we provide information about the datasets used in FedBench. Thi
 
 | *Dataset* | *Version* | *Domain*                  | *Triples(k)* | *Download*                                                                      |
 |-----------|-----------|---------------------------|--------------|---------------------------------------------------------------------------------|
-| SP2B-10M  | v1.01     | Bibliographic (synthetic) | 10M          | [http://iwb.fluidops.com:7777/datasets/SP2B-10M-federated.tar.gz SP2B-10M dump] |
+| SP2B-10M  | v1.01     | Bibliographic (synthetic) | 10M          | [SP2B-10M dump](http://iwb.fluidops.com:7777/datasets/SP2B-10M-federated.tar.gz) |
 
 ## DBPedia 3.5.1 Subset
 
@@ -53,6 +53,6 @@ In the following we provide information about the datasets used in FedBench. Thi
 # Basic Dataset Statistics
 The table below surveys basic statistics of the FedBench datasets, which we extracted by running extraction scripts and SPARQL queries over local dataset dumps, including the number of triples, distinct subjects, predicates, objects, types, and links to other data sources. 
 
-![](http://fbench.googlecode.com/svn/trunk/Misc/statistics_datasets.png)
+![](https://github.com/mhoangvslev/fbench/raw/master/images/statistics_datasets.png)
 
 We will publish more statistics in the coming days.
