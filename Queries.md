@@ -38,9 +38,9 @@ Queries CD1 through CD7 are for the cross-domain datasets and for convenience, t
 
 Note that all queries can be downloaded in the Download section.
 
-```sparql
-# Query CD1: Find all information about Barack Obama.
+## Query CD1: Find all information about Barack Obama.
 
+```sparql
 SELECT ?predicate ?object WHERE {
    { dbpedia:Barack_Obama ?predicate ?object }
   UNION
@@ -48,18 +48,17 @@ SELECT ?predicate ?object WHERE {
      ?subject ?predicate ?object } 
 }
 ```
+## Query CD2: Return Barack Obama's party membership and news pages.
 ```sparql
-# Query CD2: Return Barack Obama's party membership and news pages.
-
 SELECT ?party ?page WHERE {
    dbpedia:Barack_Obama dbpedia-owl:party ?party .
    ?x nytimes:topicPage ?page .
    ?x owl:sameAs dbpedia:Barack_Obama 
 }
 ```
-```sparql
-# Query CD3: Return for all US presidents their party membership and news pages about them.
 
+## Query CD3: Return for all US presidents their party membership and news pages about them.
+```sparql
 SELECT ?pres ?party ?page WHERE {
    ?pres rdf:type dbpedia-owl:President .
    ?pres dbpedia-owl:nationality dbpedia:United_States .
@@ -69,8 +68,8 @@ SELECT ?pres ?party ?page WHERE {
 }
 ```
 
+## Query CD4: Find all news about actors starring in a movie with name Tarzan.
 ```sparql 
-# Query CD4: Find all news about actors starring in a movie with name Tarzan.
 
 {{{
 SELECT ?actor ?news WHERE {
