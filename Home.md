@@ -17,7 +17,7 @@ In order to help potential users executing the benchmark in a standardized way, 
 
 The driver comes with predefi ned confi gurations for the benchmark scenarios that will be discussed in our experimental results. Custom scenarios can be created intuitively by writing config files that define properties for data configuration (i.e., repository setup) and various benchmark settings (number of runs, timeout, output mediator, etc). To standardize the format of the outcome, the driver ships two default mediators for writing results into CSV format as well as RDF triples. For the latter we have implemented an Information Workbench module that visualizes benchmark results automatically.
 
-The driver can be downloaded [here](https://code.google.com/archive/p/fbench/downloads).
+The driver can be downloaded on [github](https://github.com/mhoangvslev/fbench/releases/tag/2.0) | [google code](https://code.google.com/archive/p/fbench/downloads).
 
 Benchmark Contributors:
 - [Olaf Görlitz](http://www.uni-koblenz-landau.de/koblenz/fb4/AGStaab/Persons/Goerlitz) (WeST, University of Koblenz-Landau, Germany)
