@@ -70,20 +70,16 @@ SELECT ?pres ?party ?page WHERE {
 
 ## Query CD4: Find all news about actors starring in a movie with name Tarzan.
 ```sparql 
-
-{{{
 SELECT ?actor ?news WHERE {
    ?film purl:title 'Tarzan' .
    ?film linkedMDB:actor ?actor .
    ?actor owl:sameAs ?x.
    ?y owl:sameAs ?x .
    ?y nytimes:topicPage ?news }
-}}}
 ```
 
+## Query CD5: Find the director and the genre of movies directed by Italians.
 ```sparql
-# Query CD5: Find the director and the genre of movies directed by Italians.
-
 SELECT ?film ?director ?genre WHERE {
    ?film dbpedia-owl:director ?director.
    ?director dbpedia-owl:nationality dbpedia:Italy .
@@ -92,9 +88,8 @@ SELECT ?film ?director ?genre WHERE {
 }
 ```
 
+## Query CD6: Find all musical artists based in Germany.
 ```sparql
-# Query CD6: Find all musical artists based in Germany.
-
 SELECT ?name ?location ?news WHERE {
    ?artist foaf:name ?name .
    ?artist foaf:based_near ?location .
@@ -105,72 +100,76 @@ SELECT ?name ?location ?news WHERE {
 
 No demo available: Online Demo of Information Workbench does not provide geonames data
 
- * *Query CD7:* Find all news about locations in the state of California.
+## Query CD7:* Find all news about locations in the state of California.
 
-{{{
+```sparql
 SELECT ?location ?news WHERE {
    ?location geonames:parentFeature ?parent .
    ?parent geonames:name 'California'  .
    ?y owl:sameAs ?location.
-   ?y nytimes:topicPage ?news }
-}}}
+   ?y nytimes:topicPage ?news 
+}
+```
 
-  No demo available: Online Demo of Information Workbench does not provide geonames data
+No demo available: Online Demo of Information Workbench does not provide geonames data
 
 
 -----
 
-== Life Science (LS) ==
+# Life Science (LS)
 
 Queries LS1 through LS7 are queries for the life science domain datasets and for convenience the following prefixes are used:
 
-  * *rdf:* <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-  * *owl:* <http://www.w3.org/2002/07/owl#>
-  * *drugbank:* <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/>
-  * *drugbank-drugs:* <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugs/>
-  * *drugbank-category:* <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugcategory/>
-  * *dbpedia-owl:* <http://dbpedia.org/ontology/>
-  * *dbpedia-owl-drug:* <http://dbpedia.org/ontology/drug/>
-  * *kegg:* <http://bio2rdf.org/ns/kegg#>
-  * *chebi:* <http://bio2rdf.org/ns/bio2rdf#>
-  * *purl:* <http://purl.org/dc/elements/1.1/>
-  * *bio2rdf:* <http://bio2rdf.org/ns/bio2rdf#>
+```sparql
+  PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX owl:<http://www.w3.org/2002/07/owl#>
+  PREFIX drugbank:<http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugbank/>
+  PREFIX drugbank-drugs:<http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugs/>
+  PREFIX drugbank-category:<http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugcategory/>
+  PREFIX dbpedia-owl:<http://dbpedia.org/ontology/>
+  PREFIX dbpedia-owl-drug:<http://dbpedia.org/ontology/drug/>
+  PREFIX kegg:<http://bio2rdf.org/ns/kegg#>
+  PREFIX chebi:<http://bio2rdf.org/ns/bio2rdf#>
+  PREFIX purl:<http://purl.org/dc/elements/1.1/>
+  PREFIX bio2rdf:<http://bio2rdf.org/ns/bio2rdf#>
+```
 
 Note that all queries can be downloaded in the Download section.
 
- * *Query LS1:* Find all drugs from Drugbank and DBpedia with their melting points.
+## Query LS1:* Find all drugs from Drugbank and DBpedia with their melting points.
 
-{{{
+```sparql
 SELECT ?drug ?melt WHERE {
    { ?drug drugbank:meltingPoint ?melt . }
   UNION
-   { ?drug dbpedia-owl-drug:meltingPoint ?melt . } }
-}}}
+   { ?drug dbpedia-owl-drug:meltingPoint ?melt . } 
+}
+```
 
- * *Query LS2:* Find all properties of Caffeine in Drugbank. Find all entities from all available databases describing Caffeine, return the union of all properties of any of these entities.
+## Query LS2: Find all properties of Caffeine in Drugbank. Find all entities from all available databases describing Caffeine, return the union of all properties of any of these entities.
 
-{{{
+```sparql
 SELECT ?predicate ?object WHERE {
    { drugbank-drugs:DB00201 ?predicate ?object . }
   UNION
    { drugbank-drugs:DB00201 owl:sameAs ?caff .
-     ?caff ?predicate ?object . } }
-}}}
+     ?caff ?predicate ?object . } 
+}
+```
 
- * *Query LS3:* For all drugs in DBpedia, find all drugs they interact with, along with an explanation of the interaction.
-
-{{{
+## Query LS3:* For all drugs in DBpedia, find all drugs they interact with, along with an explanation of the interaction.
+```sparql
 SELECT ?Drug ?IntDrug ?IntEffect WHERE {
    ?Drug rdf:type dbpedia-owl:Drug .
    ?y owl:sameAs ?Drug .
    ?Int drugbank:interactionDrug1 ?y .
    ?Int drugbank:interactionDrug2 ?IntDrug .
-   ?Int drugbank:text ?IntEffect . }
-}}}
+   ?Int drugbank:text ?IntEffect . 
+}
+```
 
- * *Query LS4:* Find all the equations of reactions related to drugs from category Cathartics and their drug description.
-
-{{{
+## Query LS4: Find all the equations of reactions related to drugs from category Cathartics and their drug description.
+```sparql
 SELECT ?drugDesc ?cpd ?equation WHERE {
    ?drug drugbank:drugCategory drugbank-category:cathartics .
    ?drug drugbank:keggCompoundId ?cpd .
@@ -178,78 +177,79 @@ SELECT ?drugDesc ?cpd ?equation WHERE {
    ?enzyme kegg:xSubstrate ?cpd .
    ?enzyme rdf:type kegg:Enzyme .
    ?reaction kegg:xEnzyme ?enzyme .
-   ?reaction kegg:equation ?equation . }
-}}}
+   ?reaction kegg:equation ?equation . 
+}
+```
 
 
- * *Query LS5:* Find all drugs from Drugbank, together with the URL of the corresponding page stored in KEGG and the URL to the image derived from ChEBI.
+## Query LS5: Find all drugs from Drugbank, together with the URL of the corresponding page stored in KEGG and the URL to the image derived from ChEBI.
 
-{{{
+```sparql
 SELECT ?drug ?keggUrl ?chebiImage WHERE {
    ?drug rdf:type drugbank:drugs .
    ?drug drugbank:keggCompoundId ?keggDrug .
    ?keggDrug bio2rdf:url ?keggUrl .
    ?drug drugbank:genericName ?drugBankName .
    ?chebiDrug purl:title ?drugBankName .
-   ?chebiDrug chebi:image ?chebiImage . }
-}}}
+   ?chebiDrug chebi:image ?chebiImage . 
+}
+```
 
- * *Query LS6:* Find KEGG drug names of all drugs in Drugbank belonging to category Micronutrient.
-
-{{{
+## Query LS6: Find KEGG drug names of all drugs in Drugbank belonging to category Micronutrient.
+```sparql
 SELECT ?drug ?title WHERE {
    ?drug drugbank:drugCategory drugbank-category:micronutrient .
    ?drug drugbank:casRegistryNumber ?id .
    ?keggDrug rdf:type kegg:Drug .
    ?keggDrug bio2rdf:xRef ?id .
-   ?keggDrug purl:title ?title . }
-}}}
+   ?keggDrug purl:title ?title . 
+}
+```
 
- * *Query LS7:* Find all drugs that affect humans and mammals. For those having a description of their biotransformation, also return this description. Show only those whose mass starts with a number larger then 5.
+## Query LS7: Find all drugs that affect humans and mammals. For those having a description of their biotransformation, also return this description. Show only those whose mass starts with a number larger then 5.
 
-{{{
+```sparql
 SELECT ?drug ?transform ?mass WHERE {
    ?drug drugbank:affectedOrganism  'Humans and other mammals'.
    ?drug drugbank:casRegistryNumber ?cas .
    ?keggDrug bio2rdf:xRef ?cas .
    ?keggDrug bio2rdf:mass ?mass
       FILTER ( ?mass > '5' )
-      OPTIONAL { ?drug drugbank:biotransformation ?transform . } }
-}}}
+      OPTIONAL { ?drug drugbank:biotransformation ?transform . } 
+}
+```
 
-
-------
-
-
-== SP2B (SP) ==
+# SP2B (SP)
 
 The following queries are for the SP2Bench data set and for convenience the following prefixes are used. Here you can find a description of the [http://arxiv.org/abs/0806.4627 SP2Bench Framework].
 
- * *bench:* <http://localhost/vocabulary/bench/>
- * *dc:* <http://purl.org/dc/elements/1.1/>
- * *dcterms:* <http://purl.org/dc/terms/>
- * *foaf:* <http://xmlns.com/foaf/0.1/>
- * *person:* <http://localhost/persons/>
- * *rdf:* <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
- * *rdfs:* <http://www.w3.org/2000/01/rdf-schema#>
- * *swrc:* <http://swrc.ontoware.org/ontology#>
- * *xsd:* <http://www.w3.org/2001/XMLSchema#>
+```sparql
+ PREFIX bench:<http://localhost/vocabulary/bench/>
+ PREFIX dc:<http://purl.org/dc/elements/1.1/>
+ PREFIX dcterms:<http://purl.org/dc/terms/>
+ PREFIX foaf:<http://xmlns.com/foaf/0.1/>
+ PREFIX person:<http://localhost/persons/>
+ PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+ PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
+ PREFIX swrc:<http://swrc.ontoware.org/ontology#>
+ PREFIX xsd:<http://www.w3.org/2001/XMLSchema#>
+```
 
- * *SP2Bench Q1:* Return the year of publication of Journal 1 (1940).
+## SP2Bench Q1: Return the year of publication of Journal 1 (1940).
 
-{{{
+```sparql
 SELECT ?yr
 WHERE {
   ?journal rdf:type bench:Journal .
   ?journal dc:title "Journal 1 (1940)"^^xsd:string .
   ?journal dcterms:issued ?yr 
 }
-}}}
+```
 
 
- * *SP2Bench Q2:* Extract all inproceedings with properties dc:creator, bench:booktitle, dc:title, swrc:pages, dcterms:partOf, rdfs:seeAlso, foaf:homepage dcterms:issued, and optionally bench:abstract, including these properties, ordered by year.
+## SP2Bench Q2: Extract all inproceedings with properties dc:creator, bench:booktitle, dc:title, swrc:pages, dcterms:partOf, rdfs:seeAlso, foaf:homepage dcterms:issued, and optionally bench:abstract, including these properties, ordered by year.
 
-{{{
+```sparql
 SELECT ?inproc ?author ?booktitle ?title 
        ?proc ?ee ?page ?url ?yr ?abstract
 WHERE {
@@ -267,46 +267,43 @@ WHERE {
   }
 }
 ORDER BY ?yr
-}}}
+```
 
- * *SP2Bench Q3a:* Select all articles with property swrc:pages.
-
-{{{
+## SP2Bench Q3a:* Select all articles with property swrc:pages.
+```sparql
 SELECT ?article
 WHERE {
   ?article rdf:type bench:Article .
   ?article ?property ?value 
   FILTER (?property=swrc:pages) 
 }
-}}}
+```
 
- * *SP2Bench Q3b:* Select all articles with property swrc:month.
+## SP2Bench Q3b: Select all articles with property swrc:month.
 
-{{{
+```sparql
 SELECT ?article
 WHERE {
   ?article rdf:type bench:Article .
   ?article ?property ?value
   FILTER (?property=swrc:month)
 }
-}}}
+```
 
-
- * *SP2Bench Q3c:* Select all articles with property swrc:isbn.
-
-{{{
+## SP2Bench Q3c:* Select all articles with property swrc:isbn.
+```sparql
 SELECT ?article
 WHERE {
   ?article rdf:type bench:Article .
   ?article ?property ?value
   FILTER (?property=swrc:isbn)
 }
-}}}
+```
 
 
- * *SP2Bench Q4a:* Select all distinct pairs of article author names for authors that have published in the same journal.
+## SP2Bench Q4a: Select all distinct pairs of article author names for authors that have published in the same journal.
 
-{{{
+```sparql
 SELECT DISTINCT ?name1 ?name2 
 WHERE {
   ?article1 rdf:type bench:Article .
@@ -319,12 +316,12 @@ WHERE {
   ?article2 swrc:journal ?journal
   FILTER (?name1<?name2)
 }
-}}}
+```
 
 
- * *SP2Bench Q4b:* (different version of Q4a)
+## SP2Bench Q4b:* (different version of Q4a)
 
-{{{
+```sparql
 SELECT DISTINCT ?person ?name
 WHERE {
   ?article rdf:type bench:Article .
@@ -335,11 +332,10 @@ WHERE {
   ?person2 foaf:name ?name2
   FILTER (?name=?name2)
 }
-}}}
+```
 
- * *SP2Bench Q5:* Return the names of all persons that occur as author of at least one inproceeding and at least one article.
-
-{{{
+## SP2Bench Q5: Return the names of all persons that occur as author of at least one inproceeding and at least one article.
+```sparql
 SELECT DISTINCT ?person ?name
 WHERE {
   ?article rdf:type bench:Article .
@@ -348,12 +344,10 @@ WHERE {
   ?inproc dc:creator ?person .
   ?person foaf:name ?name
 }
-}}}
+```
 
-
- * *SP2Bench Q6:* Return the names of all persons that occur as author of at least one inproceeding and at least one article (same as Q5a).
-
-{{{
+## SP2Bench Q6: Return the names of all persons that occur as author of at least one inproceeding and at least one article (same as Q5a).
+```sparql
 SELECT ?yr ?name ?document
 WHERE {
   ?class rdfs:subClassOf foaf:Document .
@@ -369,11 +363,10 @@ WHERE {
     FILTER (?author=?author2 && ?yr2<?yr)
   } FILTER (!bound(?author2))
 }
-}}}
+```
 
- * *SP2Bench Q7:* Return the titles of all papers that have been cited at least once, but not by any paper that has not been cited itself.
-
-{{{
+## SP2Bench Q7: Return the titles of all papers that have been cited at least once, but not by any paper that has not been cited itself.
+```sparql
 SELECT DISTINCT ?title
 WHERE {
   ?class rdfs:subClassOf foaf:Document .
@@ -394,11 +387,10 @@ WHERE {
     } FILTER (!bound(?doc4))
   } FILTER (!bound(?doc3))
 }
-}}}
+```
 
- * *SP2Bench Q8:* Compute authors that have published with Paul Erdoes, or with an author that has published with Paul Erdoes.
-
-{{{
+## SP2Bench Q8: Compute authors that have published with Paul Erdoes, or with an author that has published with Paul Erdoes.
+```sparql
 SELECT DISTINCT ?name
 WHERE {
   ?erdoes rdf:type foaf:Person .
@@ -420,12 +412,10 @@ WHERE {
     FILTER (?author!=?erdoes)
   }
 }
-}}}
+```
 
-
- * *SP2Bench Q9:* Return incoming and outcoming properties of persons.
-
-{{{
+## SP2Bench Q9: Return incoming and outcoming properties of persons.
+```sparql
 SELECT DISTINCT ?predicate
 WHERE {
   {
@@ -436,22 +426,19 @@ WHERE {
     ?person ?predicate ?object
   }
 }
-}}}
+```
 
 
- * *SP2Bench Q10:* Return all subjects that stand in any relation to Paul Erdoes. In the scenario, the query might also be formulated as "Return publications and venues in which Paul Erdoes is involved either as author or as editor".
-
-{{{
+## SP2Bench Q10: Return all subjects that stand in any relation to Paul Erdoes. In the scenario, the query might also be formulated as "Return publications and venues in which Paul Erdoes is involved either as author or as editor".
+```sparql
 SELECT ?subject ?predicate
 WHERE {
   ?subject ?predicate person:Paul_Erdoes
 }
-}}}
+```
 
-
- * *SP2Bench Q11:* Return (up to) 10 electronic edition URLs starting from the 51th publication, in lexicographical order.
-
-{{{
+## SP2Bench Q11: Return (up to) 10 electronic edition URLs starting from the 51th publication, in lexicographical order.
+```sparql
 SELECT ?ee
 WHERE {
   ?publication rdfs:seeAlso ?ee
@@ -459,18 +446,14 @@ WHERE {
 ORDER BY ?ee
 LIMIT 10
 OFFSET 50
-}}}
+```
 
-
-------
-
-== Linked Data (LD) ==
+# Linked Data (LD)
 
 The following queries are used in the Linked Data scenario.
 
- * *LD1:*
-
-{{{
+## LD1:
+```sparql
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT * WHERE {
@@ -478,35 +461,29 @@ SELECT * WHERE {
    ?paper <http://swrc.ontoware.org/ontology#author> ?p .
    ?p rdfs:label ?n .
 }
-}}}
+```
 
-
- * *LD2:*
-
-{{{
+## LD2:
+```sparql
 SELECT * WHERE {
    ?proceedings <http://data.semanticweb.org/ns/swc/ontology#relatedToEvent>  <http://data.semanticweb.org/conference/eswc/2010> .
    ?paper <http://data.semanticweb.org/ns/swc/ontology#isPartOf> ?proceedings .
    ?paper <http://swrc.ontoware.org/ontology#author> ?p .
 }
-}}}
+```
 
-
- * *LD3:*
-
-{{{
+## LD3:
+```sparql
 SELECT * WHERE {
    ?paper <http://data.semanticweb.org/ns/swc/ontology#isPartOf> <http://data.semanticweb.org/conference/iswc/2008/poster_demo_proceedings> .
    ?paper <http://swrc.ontoware.org/ontology#author> ?p .
    ?p owl:sameAs ?x .
    ?p rdfs:label ?n .
 }
-}}}
+```
 
-
- * *LD4:*
-
-{{{
+## LD4:
+```sparql
 SELECT * WHERE {
    ?role <http://data.semanticweb.org/ns/swc/ontology#isRoleAt> <http://data.semanticweb.org/conference/eswc/2010> .
    ?role <http://data.semanticweb.org/ns/swc/ontology#heldBy> ?p .
@@ -514,23 +491,19 @@ SELECT * WHERE {
    ?paper <http://data.semanticweb.org/ns/swc/ontology#isPartOf> ?proceedings .
    ?proceedings <http://data.semanticweb.org/ns/swc/ontology#relatedToEvent>  <http://data.semanticweb.org/conference/eswc/2010> .
 }
-}}}
+```
 
-
- * *LD5:*
-
-{{{
+## LD5:
+```sparql
 SELECT * WHERE {
    ?a dbowl:artist dbpedia:Michael_Jackson .
    ?a rdf:type dbowl:Album .
    ?a foaf:name ?n .
 }
-}}}
+```
 
-
- * *LD6:*
-
-{{{
+## LD6:
+```sparql
 SELECT * WHERE {
    ?director dbowl:nationality dbpedia:Italy .
    ?film dbowl:director ?director.
@@ -538,22 +511,18 @@ SELECT * WHERE {
    ?x foaf:based_near ?y .
    ?y <http://www.geonames.org/ontology#officialName> ?n .
 }
-}}}
+```
 
-
- * *LD7:*
-
-{{{   
+## LD7:
+```sparql
 SELECT * WHERE {
    ?x gn:parentFeature <http://sws.geonames.org/2921044/> .
    ?x gn:name ?n .
 }
-}}}
+```
 
-
- * *LD8:*
-
-{{{
+## LD8:
+```sparql
 SELECT * WHERE {
    ?drug drugbank:drugCategory <http://www4.wiwiss.fu-berlin.de/drugbank/resource/drugcategory/micronutrient> .
    ?drug drugbank:casRegistryNumber ?id .
@@ -561,32 +530,29 @@ SELECT * WHERE {
    ?s foaf:name ?o .
    ?s skos:subject ?sub .
 }
-}}}
+```
 
- * *LD9:*
-
-{{{
+## LD9:
+```sparql
 SELECT * WHERE {
   ?x skos:subject <http://dbpedia.org/resource/Category:FIFA_World_Cup-winning_countries> .
   ?p dbowl:managerClub ?x .
   ?p foaf:name "Luiz Felipe Scolari" .
 }          
-}}}
+```
 
- * *LD10:*
+## LD10:
 
-{{{
+```sparql
 SELECT * WHERE {
  ?n skos:subject <http://dbpedia.org/resource/Category:Chancellors_of_Germany> .
  ?n owl:sameAs ?p2 .
  ?p2 <http://data.nytimes.com/elements/latest_use> ?u .
 }
-}}}
+```
 
-
- * *LD11:*
-
-{{{
+## LD11:
+```sparql
 SELECT * WHERE {
   ?x dbowl:team dbpedia:Eintracht_Frankfurt .
   ?x rdfs:label ?y .
@@ -594,4 +560,4 @@ SELECT * WHERE {
   ?x dbowl:birthPlace ?p .
   ?p rdfs:label ?l .
 }          
-}}}
+```
