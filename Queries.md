@@ -7,7 +7,7 @@ In this document we summarize the queries used in FedBench and group them along 
 
  * [Cross Domain Queries (CD)](Queries#Cross_Domain_(CD))
  * [Life Science Queries (LS)](Queries#Life_Science_(LS))
- * [SP2B Queries (SP)](Queries#SP2B_(SP))
+ * [SP2B Queries (SP)](Queries#sp2b-sp)
  * [Linked Data (LD)](Queries#Linked_Data_(LD))
 
 We furthermore indicate the required *Datasets* for the given query set. Note that the queries can also be downloaded [here](http://code.google.com/p/fbench/downloads/list).
