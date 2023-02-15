@@ -15,7 +15,7 @@ In the following we provide information about the datasets used in FedBench. Thi
 | LinkedMDB      | 2010-01-19 | Movies                          | 6.15M        | [LinkedMDB dump](https://www.cs.toronto.edu/~oktie/linkedmdb/)          |
 | Jamendo        | 2010-11-25 | Music                           | 1.05M        | [Jamendo dump](http://iwb.fluidops.com:7777/datasets/jamendo-rdf-downloaded-2010-11-25.tar.gz) |
 | Geonames       | 2010-10-06 | Geography                       | 108M         | [Geonames dump](http://iwb.fluidops.com:7777/datasets/all-geonames-2010-11-28_cleaned.n3.bz2)  |
-| SW Dog Food    | 2010-11-25 | SW Conferences and publications | 104k         | [SW Dog Food dump](http://iwb.fluidops.com:7777/datasets/semanticwebdog-2010-11-25.zip)        |
+| SW Dog Food    | 2010-11-25 | SW Conferences and publications | 104k         | [SW Dog Food dump](http://gaia.infor.uva.es/hdt/swdf-2012-11-28.hdt.gz)        |
 
 
 ## Life Science Domain
