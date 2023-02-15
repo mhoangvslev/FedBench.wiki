@@ -12,7 +12,7 @@ In the following we provide information about the datasets used in FedBench. Thi
 |----------------|------------|---------------------------------|--------------|-----------------------------------------------------------------------------------------------|
 | DBPedia subset | 3.5.1*     | Generic                         | 43.6M        | see table d) below                                                                            |
 | NY Times       | 2010-01-13 | News about people               | 335k         | [NY Times dump](http://iwb.fluidops.com:7777/datasets/nytimes-2010-01-13.zip)                  |
-| LinkedMDB      | 2010-01-19 | Movies                          | 6.15M        | [LinkedMDB dump](http://iwb.fluidops.com:7777/datasets/linkedmdb-dump-2010-01-19.zip)          |
+| LinkedMDB      | 2010-01-19 | Movies                          | 6.15M        | [LinkedMDB dump](https://www.cs.toronto.edu/~oktie/linkedmdb/)          |
 | Jamendo        | 2010-11-25 | Music                           | 1.05M        | [Jamendo dump](http://iwb.fluidops.com:7777/datasets/jamendo-rdf-downloaded-2010-11-25.tar.gz) |
 | Geonames       | 2010-10-06 | Geography                       | 108M         | [Geonames dump](http://iwb.fluidops.com:7777/datasets/all-geonames-2010-11-28_cleaned.n3.bz2)  |
 | SW Dog Food    | 2010-11-25 | SW Conferences and publications | 104k         | [SW Dog Food dump](http://iwb.fluidops.com:7777/datasets/semanticwebdog-2010-11-25.zip)        |
